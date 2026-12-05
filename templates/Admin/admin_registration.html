@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Registration</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            padding: 20px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        h1 {
+            text-align: center;
+            color: #243b55;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #243b55;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 6px;
+            background: #243b55;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #141e30;
+        }
+
+        button:disabled {
+            background: #777;
+            cursor: not-allowed;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .login-link {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .login-link a {
+            color: #243b55;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <h1>Admin Registration</h1>
+
+        <p class="subtitle">
+            Create your administrator account
+        </p>
+
+        <form id="adminRegisterForm">
+
+            <label for="name">Full Name</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your full name"
+                minlength="2"
+                maxlength="100"
+                required
+            >
+
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                maxlength="150"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Create a password"
+                minlength="8"
+                maxlength="128"
+                required
+            >
+
+            <label for="setupToken">Admin Setup Token</label>
+            <input
+                type="password"
+                id="setupToken"
+                name="setupToken"
+                placeholder="Enter your setup token"
+                required
+            >
+
+            <button type="submit" id="registerButton">
+                Register Admin
+            </button>
+
+            <p id="message" role="status" aria-live="polite"></p>
+
+        </form>
+
+        <div class="login-link">
+            Already registered?
+            <a href="/Admin/admin_login.html">Admin Login</a>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const form = document.getElementById("adminRegisterForm");
+            const message = document.getElementById("message");
+            const button = document.getElementById("registerButton");
+
+            form.addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                message.textContent = "";
+                message.style.color = "#c0392b";
+
+                const formData = new URLSearchParams();
+
+                formData.append(
+                    "name",
+                    document.getElementById("name").value.trim()
+                );
+
+                formData.append(
+                    "email",
+                    document.getElementById("email").value.trim()
+                );
+
+                formData.append(
+                    "password",
+                    document.getElementById("password").value
+                );
+
+                formData.append(
+                    "setupToken",
+                    document.getElementById("setupToken").value
+                );
+
+                button.disabled = true;
+                button.textContent = "Registering...";
+
+                try {
+
+                    const response = await fetch("/api/admin/register", {
+                        method: "POST",
+                        credentials: "same-origin",
+                        headers: {
+                            "Content-Type":
+                                "application/x-www-form-urlencoded"
+                        },
+                        body: formData.toString()
+                    });
+
+                    const text = await response.text();
+
+                    let data;
+
+                    try {
+                        data = JSON.parse(text);
+                    } catch {
+                        throw new Error(
+                            "Server returned an invalid response."
+                        );
+                    }
+
+                    if (!response.ok || !data.success) {
+                        throw new Error(
+                            data.message || "Admin registration failed."
+                        );
+                    }
+
+                    message.style.color = "green";
+                    message.textContent =
+                        "Admin registered successfully! Redirecting to login...";
+
+                    form.reset();
+
+                    setTimeout(function () {
+                        window.location.href =
+                            "/Admin/admin_login.html";
+                    }, 1500);
+
+                } catch (error) {
+
+                    message.style.color = "#c0392b";
+                    message.textContent = error.message;
+
+                } finally {
+
+                    button.disabled = false;
+                    button.textContent = "Register Admin";
+
+                }
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

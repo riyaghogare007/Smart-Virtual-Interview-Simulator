@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCQ Aptitude Test - Select Subject</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1020;
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #aab3ca;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .heading p {
+            color: #aab3ca;
+            font-size: 16px;
+        }
+
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .subject-card {
+            background: #151d33;
+            border: 2px solid #27324d;
+            border-radius: 15px;
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            border-color: #8b5cf6;
+        }
+
+        .subject-card.selected {
+            border-color: #8b5cf6;
+            background: #242044;
+            box-shadow: 0 0 18px rgba(139, 92, 246, 0.25);
+        }
+
+        .subject-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .subject-card h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .subject-card p {
+            color: #aab3ca;
+            font-size: 13px;
+        }
+
+        .start-section {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        #selectedSubject {
+            color: #b9a0ff;
+            margin-bottom: 15px;
+        }
+
+        #startButton {
+            background: linear-gradient(90deg, #7c3aed, #2563eb);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #startButton:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        #statusMessage {
+            color: #b9a0ff;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 850px) {
+            .subject-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .subject-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .heading h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/User/user_dashboard.html" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <div class="heading">
+        <h1>MCQ Aptitude Test</h1>
+        <p>Select a subject to begin your MCQ assessment.</p>
+    </div>
+
+    <div class="subject-grid" id="subjectGrid">
+        <p>Loading subjects...</p>
+    </div>
+
+    <div class="start-section">
+        <h3 id="selectedSubject">No subject selected</h3>
+
+        <button id="startButton" disabled>
+            Start Test →
+        </button>
+    </div>
+
+    <p id="statusMessage" aria-live="polite"></p>
+
+</div>
+
+<script>
+    const subjectGrid = document.getElementById("subjectGrid");
+    const selectedSubject = document.getElementById("selectedSubject");
+    const startButton = document.getElementById("startButton");
+    const statusMessage = document.getElementById("statusMessage");
+
+    let selected = "";
+
+    const subjectDetails = {
+        "C Programming": ["💻", "Fundamentals, pointers and memory"],
+        "C++ Programming": ["⚙️", "Classes, objects and advanced C++"],
+        "OOP Concepts": ["🧩", "Inheritance and polymorphism"],
+        "DBMS and SQL": ["🗄️", "Database concepts and queries"],
+        "Operating Systems": ["🖥️", "Processes, memory and scheduling"],
+        "Computer Networks": ["🌐", "Networking and communication"],
+        "Java Programming": ["☕", "Java fundamentals and OOP"],
+        "Python Programming": ["🐍", "Python basics and functions"],
+        "Mixed Questions": ["📚", "Questions from all subjects"]
+    };
+
+    async function loadSubjects() {
+        try {
+            const response = await fetch("/api/mcq-subjects", {
+                method: "GET",
+                credentials: "same-origin",
+                cache: "no-store",
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || data.success !== true) {
+                throw new Error(data.error || "Unable to load subjects.");
+            }
+
+            if (!Array.isArray(data.subjects) || data.subjects.length === 0) {
+                throw new Error("No subjects are available.");
+            }
+
+            subjectGrid.innerHTML = "";
+
+            data.subjects.forEach(subject => {
+                const details = subjectDetails[subject] ||
+                    ["📝", "Practice multiple-choice questions"];
+
+                const card = document.createElement("div");
+                card.className = "subject-card";
+                card.dataset.subject = subject;
+
+                const icon = document.createElement("div");
+                icon.className = "subject-icon";
+                icon.textContent = details[0];
+
+                const heading = document.createElement("h3");
+                heading.textContent = subject;
+
+                const description = document.createElement("p");
+                description.textContent = details[1];
+
+                card.appendChild(icon);
+                card.appendChild(heading);
+                card.appendChild(description);
+
+                card.addEventListener("click", () => {
+                    document.querySelectorAll(".subject-card")
+                        .forEach(item => item.classList.remove("selected"));
+
+                    card.classList.add("selected");
+
+                    selected = subject;
+                    selectedSubject.textContent = "Selected: " + subject;
+                    startButton.disabled = false;
+                    statusMessage.textContent = "";
+                });
+
+                subjectGrid.appendChild(card);
+            });
+
+        } catch (error) {
+            console.error("Subject loading error:", error);
+            subjectGrid.textContent = "Unable to load subjects: " + error.message;
+        }
+    }
+
+    startButton.addEventListener("click", () => {
+        if (!selected) return;
+
+        sessionStorage.setItem("mcqSubject", selected);
+        window.location.href = "/User/mcq_questions.html";
+    });
+
+    loadSubjects();
+</script>
+
+</body>
+</html>

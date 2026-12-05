@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Smart Interview</title>
+
+   <link rel="stylesheet" href="/static/css/admin.css">
+
+    <style>
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 48px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 0;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .auth-icon {
+            color: #c4b5fd;
+        }
+
+        .auth-button {
+            margin-top: 5px;
+        }
+
+        .message.success {
+            color: #86efac;
+        }
+
+        .message.error {
+            color: #fca5a5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="auth-navbar">
+        <a href="/" class="logo">
+            Smart<span>Interview</span>
+        </a>
+
+        <a href="/" class="back-link">← Back to Home</a>
+    </header>
+
+    <main class="auth-container">
+        <section class="auth-card">
+
+            <div class="auth-icon" aria-hidden="true">🛡️</div>
+
+            <h1>Admin Login</h1>
+
+            <p class="auth-description">
+                Sign in to manage interview questions,
+                candidates, and platform activities.
+            </p>
+
+            <form id="adminLoginForm">
+
+                <div class="form-group">
+                    <label for="email">Admin Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your admin email"
+                        autocomplete="username"
+                        maxlength="150"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            maxlength="128"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="passwordToggle"
+                            aria-label="Show password"
+                        >👁</button>
+
+                    </div>
+                </div>
+
+                <button
+                    type="submit"
+                    class="auth-button"
+                    id="loginButton"
+                >
+                    Login as Admin
+                </button>
+
+                <p
+                    id="loginMessage"
+                    class="message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+            <div class="auth-footer">
+                Candidate account?
+                <a href="/User/user_login.html">Candidate Login</a>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const form = document.getElementById("adminLoginForm");
+            const emailInput = document.getElementById("email");
+            const passwordInput = document.getElementById("password");
+            const toggleButton = document.getElementById("passwordToggle");
+            const loginButton = document.getElementById("loginButton");
+            const message = document.getElementById("loginMessage");
+
+            // Show / Hide Password
+            toggleButton.addEventListener("click", function () {
+
+                const showPassword = passwordInput.type === "password";
+
+                passwordInput.type = showPassword ? "text" : "password";
+                toggleButton.textContent = showPassword ? "🙈" : "👁";
+
+                toggleButton.setAttribute(
+                    "aria-label",
+                    showPassword ? "Hide password" : "Show password"
+                );
+            });
+
+            // Admin Login
+            form.addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                const email = emailInput.value.trim();
+                const password = passwordInput.value;
+
+                message.textContent = "";
+                message.className = "message";
+
+                if (!email || !password) {
+                    message.textContent =
+                        "Please enter your email and password.";
+
+                    message.classList.add("error");
+                    return;
+                }
+
+                const formData = new URLSearchParams();
+
+                formData.append("email", email);
+                formData.append("password", password);
+
+                loginButton.disabled = true;
+                loginButton.textContent = "Logging in...";
+
+                try {
+
+                    const response = await fetch("/api/admin/login", {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/x-www-form-urlencoded"
+                        },
+
+                        credentials: "same-origin",
+                        body: formData.toString()
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok && result.success) {
+
+                        message.textContent =
+                            result.message ||
+                            "Login successful. Redirecting...";
+
+                        message.classList.add("success");
+
+                        window.location.href =
+                            "/Admin/admin_dashboard.html";
+
+                    } else {
+
+                        message.textContent =
+                            result.message ||
+                            "Admin login failed. Please check your details.";
+
+                        message.classList.add("error");
+                    }
+
+                } catch (error) {
+
+                    console.error("Admin login error:", error);
+
+                    message.textContent =
+                        "Unable to connect to the server. Please try again.";
+
+                    message.classList.add("error");
+
+                } finally {
+
+                    loginButton.disabled = false;
+                    loginButton.textContent = "Login as Admin";
+                }
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

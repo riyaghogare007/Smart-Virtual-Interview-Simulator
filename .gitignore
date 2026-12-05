@@ -1,0 +1,38 @@
+# Build files
+build/
+build-x64/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+
+# Compiled files
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+*.dll
+
+# IDE files
+.vs/
+.vscode/
+
+# Logs
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+secrets/
+config.local.*
+
+# Database backups and personal data
+database/backups/
+*.dump
+*.bak
+*.sql.gz
+
+# Windows files
+Thumbs.db
+.DS_Store

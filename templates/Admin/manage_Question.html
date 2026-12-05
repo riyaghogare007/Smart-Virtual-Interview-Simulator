@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Questions | Admin</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f1fb;
+            color: #333;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #5b35a5;
+            color: white;
+            padding: 20px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            font-size: 22px;
+        }
+
+        .back-btn {
+            background: white;
+            color: #5b35a5;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 1350px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            margin-bottom: 22px;
+        }
+
+        .page-title h1 {
+            color: #39216d;
+            margin-bottom: 8px;
+        }
+
+        .page-title p {
+            color: #777;
+        }
+
+        /* TOOLBAR */
+
+        .toolbar {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            margin-bottom: 22px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        #searchInput,
+        #subjectFilter {
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        #searchInput {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        #subjectFilter {
+            min-width: 200px;
+            background: white;
+        }
+
+        #searchInput:focus,
+        #subjectFilter:focus {
+            border-color: #7044bd;
+        }
+
+        /* ADD BUTTON */
+
+        .add-btn {
+            background: #5b35a5;
+            color: white;
+            border: none;
+            padding: 13px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .add-btn:hover {
+            background: #452681;
+        }
+
+        /* TABLE */
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1150px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #f3edff;
+            color: #4c2b85;
+        }
+
+        tr:hover {
+            background: #faf8ff;
+        }
+
+        .question-cell {
+            min-width: 250px;
+            max-width: 350px;
+            overflow-wrap: anywhere;
+        }
+
+        /* SUBJECT BADGE */
+
+        .subject-badge {
+            background: #eee6ff;
+            color: #5b35a5;
+            padding: 6px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        /* CORRECT ANSWER */
+
+        .correct-answer {
+            background: #dcfce7;
+            color: #166534;
+            padding: 6px 10px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        /* ACTION COLUMN */
+
+        .action-cell {
+            min-width: 170px;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+        }
+
+        /* EDIT BUTTON */
+
+        .edit-btn {
+            background: #eee6ff;
+            color: #5b35a5;
+            border: none;
+            padding: 9px 13px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            min-width: 65px;
+            white-space: nowrap;
+        }
+
+        .edit-btn:hover {
+            background: #dfd0ff;
+        }
+
+        /* DELETE BUTTON */
+
+        .delete-btn {
+            background: #ffe6e6;
+            color: #c62828;
+            border: none;
+            padding: 9px 13px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            min-width: 65px;
+            white-space: nowrap;
+        }
+
+        .delete-btn:hover {
+            background: #ffd0d0;
+        }
+
+        /* ALSO SUPPORT BUTTONS WITHOUT WRAPPER */
+
+        .action-cell > .edit-btn,
+        .action-cell > .delete-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 5px 0 0;
+        }
+
+        /* MESSAGE */
+
+        #message {
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        /* QUESTION MODAL */
+
+        #questionModal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.60);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 9999;
+        }
+
+        #questionModal .modal-content {
+            background: #ffffff;
+            padding: 28px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.20);
+        }
+
+        #questionModal h2 {
+            color: #4c2b85;
+            margin-bottom: 22px;
+            font-size: 24px;
+        }
+
+        /* FORM GROUPS */
+
+        #questionModal .form-group {
+            margin-bottom: 17px;
+        }
+
+        #questionModal .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        #questionModal .form-group input,
+        #questionModal .form-group textarea,
+        #questionModal .form-group select {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5d0df;
+            border-radius: 7px;
+            font-size: 15px;
+            background: white;
+            color: #333;
+        }
+
+        #questionModal .form-group input:focus,
+        #questionModal .form-group textarea:focus,
+        #questionModal .form-group select:focus {
+            outline: none;
+            border-color: #7044bd;
+        }
+
+        #questionModal .form-group textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        /* FORM BUTTONS */
+
+        #questionModal .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+            flex-wrap: wrap;
+        }
+
+        #questionModal .save-btn,
+        #questionModal .cancel-btn {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        #questionModal .save-btn {
+            background: #5b35a5;
+            color: white;
+        }
+
+        #questionModal .save-btn:hover {
+            background: #452681;
+        }
+
+        #questionModal .cancel-btn {
+            background: #eeeeee;
+            color: #333;
+        }
+
+        #questionModal .cancel-btn:hover {
+            background: #dddddd;
+        }
+
+        #questionModal .save-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #questionModal #formMessage {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 600px) {
+
+            header {
+                padding: 18px;
+            }
+
+            header h2 {
+                font-size: 18px;
+            }
+
+            .container {
+                margin: 22px auto;
+            }
+
+            .table-container {
+                padding: 12px;
+            }
+
+            .toolbar {
+                padding: 14px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            #searchInput,
+            #subjectFilter,
+            .add-btn {
+                width: 100%;
+            }
+
+            #questionModal {
+                padding: 12px;
+            }
+
+            #questionModal .modal-content {
+                padding: 20px;
+            }
+
+            #questionModal h2 {
+                font-size: 20px;
+            }
+
+            #questionModal .form-actions button {
+                flex: 1;
+            }
+
+            .action-cell {
+                min-width: 170px;
+            }
+            
+        }
+        /* CANDIDATE ACTION BUTTONS */
+
+.action-cell {
+    min-width: 250px;
+    white-space: nowrap;
+}
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+}
+
+.action-buttons button {
+    margin: 0;
+    white-space: nowrap;
+    min-width: 100px;
+}
+
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <h2>Smart Virtual Interview Simulator</h2>
+
+    <a href="/Admin/admin_dashboard.html" class="back-btn">
+        Back to Dashboard
+    </a>
+</header>
+
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+    <div class="page-title">
+        <h1>Manage Questions</h1>
+        <p>View, search and manage MCQ questions.</p>
+    </div>
+
+    <!-- TOOLBAR -->
+
+    <div class="toolbar">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by question text or subject..."
+        >
+
+        <select id="subjectFilter">
+            <option value="">All Subjects</option>
+        </select>
+
+        <button
+            type="button"
+            class="add-btn"
+            id="addQuestionBtn"
+        >
+            + Add Question
+        </button>
+
+    </div>
+
+    <p id="message"></p>
+
+    <!-- QUESTIONS TABLE -->
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Subject</th>
+                    <th>Question</th>
+                    <th>Option A</th>
+                    <th>Option B</th>
+                    <th>Option C</th>
+                    <th>Option D</th>
+                    <th>Correct Answer</th>
+                    <th>Created At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="questionTableBody">
+
+                <tr>
+                    <td colspan="10" class="empty-message">
+                        Loading questions...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+<!-- ADD / EDIT QUESTION MODAL -->
+
+<div class="modal" id="questionModal">
+
+    <div class="modal-content">
+
+        <h2 id="questionModalTitle">
+            Add New MCQ Question
+        </h2>
+
+        <form id="questionForm">
+
+            <input
+                type="hidden"
+                id="questionId"
+                name="question_id"
+            >
+
+            <div class="form-group">
+
+                <label for="subject">Subject</label>
+
+                <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    placeholder="Example: C++ Programming"
+                    maxlength="100"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="questionText">Question</label>
+
+                <textarea
+                    id="questionText"
+                    name="question_text"
+                    placeholder="Enter question..."
+                    required
+                ></textarea>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="optionA">Option A</label>
+
+                <input
+                    type="text"
+                    id="optionA"
+                    name="option_a"
+                    maxlength="500"
+                    placeholder="Enter option A"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="optionB">Option B</label>
+
+                <input
+                    type="text"
+                    id="optionB"
+                    name="option_b"
+                    maxlength="500"
+                    placeholder="Enter option B"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="optionC">Option C</label>
+
+                <input
+                    type="text"
+                    id="optionC"
+                    name="option_c"
+                    maxlength="500"
+                    placeholder="Enter option C"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="optionD">Option D</label>
+
+                <input
+                    type="text"
+                    id="optionD"
+                    name="option_d"
+                    maxlength="500"
+                    placeholder="Enter option D"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="correctOption">Correct Answer</label>
+
+                <select
+                    id="correctOption"
+                    name="correct_option"
+                    required
+                >
+
+                    <option value="">
+                        Select Correct Option
+                    </option>
+
+                    <option value="A">Option A</option>
+                    <option value="B">Option B</option>
+                    <option value="C">Option C</option>
+                    <option value="D">Option D</option>
+
+                </select>
+
+            </div>
+
+            <div id="formMessage"></div>
+
+            <div class="form-actions">
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                    id="saveQuestionBtn"
+                >
+                    Save Question
+                </button>
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="cancelQuestionBtn"
+                >
+                    Cancel
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script src="/Admin/js/manage_Question.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HR Interview | Smart Virtual Interview Simulator</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, #202b4a, transparent 40%),
+                linear-gradient(135deg, #0b1020, #111a30 55%, #151c35);
+            color: #ffffff;
+        }
+
+        /* =====================================
+           HEADER
+        ===================================== */
+
+        .hr-header {
+            width: 100%;
+            padding: 20px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            background: rgba(11,16,32,0.75);
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #d8c8ff;
+            background: #252142;
+            padding: 11px 18px;
+            border-radius: 9px;
+            border: 1px solid #493779;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .back-link:hover {
+            background: #392967;
+            border-color: #9b75ef;
+        }
+
+        /* =====================================
+           MAIN CONTAINER
+        ===================================== */
+
+        .interview-container {
+            width: 92%;
+            max-width: 900px;
+            margin: 55px auto;
+            padding: 40px;
+            background: linear-gradient(145deg, #1b2540, #151d33);
+            border: 1px solid #34415f;
+            border-radius: 22px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.28);
+        }
+
+        /* =====================================
+           HEADING
+        ===================================== */
+
+        .heading-section {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            background: linear-gradient(135deg, #6841d9, #a052f5);
+            border-radius: 20px;
+            box-shadow: 0 8px 22px rgba(125,75,230,0.3);
+        }
+
+        .heading-section h1 {
+            font-size: 32px;
+            color: #e3d7ff;
+            margin-bottom: 12px;
+        }
+
+        .heading-section p {
+            font-size: 15px;
+            color: #aab8d1;
+            line-height: 1.7;
+        }
+
+        /* =====================================
+           QUESTION INFORMATION
+        ===================================== */
+
+        .question-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        #questionNumber {
+            color: #c9b4ff;
+            font-weight: 700;
+            font-size: 15px;
+            background: #292448;
+            padding: 10px 17px;
+            border-radius: 20px;
+            border: 1px solid #55418e;
+        }
+
+        .interview-tag {
+            color: #9de4c5;
+            background: rgba(28,150,105,0.13);
+            border: 1px solid rgba(62,190,140,0.3);
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* =====================================
+           QUESTION SECTION
+        ===================================== */
+
+        .question-box {
+            background: #111a30;
+            border: 1px solid #354362;
+            border-left: 4px solid #9365ef;
+            border-radius: 13px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .question-label {
+            color: #a88af1;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 13px;
+        }
+
+        #questionText {
+            font-size: 21px;
+            line-height: 1.6;
+            color: #ffffff;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        /* =====================================
+           ANSWER INPUT
+        ===================================== */
+
+        .answer-section {
+            margin-top: 25px;
+        }
+
+        .answer-section label {
+            display: block;
+            color: #d7c8ff;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        #answerInput {
+            display: block;
+            width: 100%;
+            min-height: 190px;
+            padding: 18px;
+            resize: vertical;
+            outline: none;
+
+            background: #10182b;
+            color: #ffffff;
+
+            border: 1px solid #394663;
+            border-radius: 12px;
+
+            font-size: 15px;
+            line-height: 1.7;
+
+            transition: 0.25s;
+        }
+
+        #answerInput::placeholder {
+            color: #8492ad;
+        }
+
+        #answerInput:focus {
+            border-color: #9164ed;
+            box-shadow: 0 0 0 3px rgba(145,100,237,0.13);
+        }
+
+        /* =====================================
+           VOICE CONTROLS
+        ===================================== */
+
+        .voice-section {
+            margin-top: 25px;
+            padding: 22px;
+            background: #111a30;
+            border: 1px solid #303e5c;
+            border-radius: 13px;
+        }
+
+        .voice-heading {
+            color: #d7c8ff;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .voice-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        .voice-controls button {
+            padding: 12px 20px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: 0.25s;
+        }
+
+        #startRecording {
+            background: linear-gradient(135deg, #6841d9, #934fe7);
+            color: white;
+        }
+
+        #startRecording:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(130,70,230,0.3);
+        }
+
+        #stopRecording {
+            background: #35415a;
+            color: #ffffff;
+        }
+
+        #stopRecording:hover:not(:disabled) {
+            background: #475570;
+        }
+
+        .voice-controls button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* RECORDING STATUS */
+
+        #recordingStatus {
+            margin-top: 16px;
+            color: #aab8d1;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* =====================================
+           NEXT BUTTON
+        ===================================== */
+
+        .next-section {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 30px;
+        }
+
+        #nextButton {
+            background: linear-gradient(135deg, #8545ec, #6335ce);
+            color: white;
+            border: none;
+            padding: 15px 32px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        #nextButton:hover {
+            background: linear-gradient(135deg, #995ef5, #7748dc);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(120,65,220,0.3);
+        }
+
+        #nextButton:focus-visible,
+        .voice-controls button:focus-visible {
+            outline: 2px solid #d7c1ff;
+            outline-offset: 3px;
+        }
+
+        /* =====================================
+           RESPONSIVE DESIGN
+        ===================================== */
+
+        @media(max-width: 700px) {
+
+            .hr-header {
+                padding: 17px 5%;
+            }
+
+            .brand {
+                font-size: 17px;
+            }
+
+            .interview-container {
+                width: 94%;
+                margin: 30px auto;
+                padding: 25px 20px;
+            }
+
+            .heading-section h1 {
+                font-size: 27px;
+            }
+
+            #questionText {
+                font-size: 18px;
+            }
+
+            #answerInput {
+                min-height: 160px;
+            }
+
+            .question-info {
+                align-items: flex-start;
+            }
+
+        }
+
+        @media(max-width: 450px) {
+
+            .hr-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .interview-container {
+                padding: 20px 15px;
+            }
+
+            .heading-section h1 {
+                font-size: 24px;
+            }
+
+            .question-box {
+                padding: 18px;
+            }
+
+            .voice-controls {
+                flex-direction: column;
+            }
+
+            .voice-controls button {
+                width: 100%;
+            }
+
+            #nextButton {
+                width: 100%;
+            }
+
+            .next-section {
+                justify-content: stretch;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =====================================
+         HEADER
+    ===================================== -->
+
+    <header class="hr-header">
+
+        <div class="brand">
+            AI Virtual Interview Simulator
+        </div>
+
+        <a href="/User/user_dashboard.html" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </header>
+
+
+    <!-- =====================================
+         HR INTERVIEW CONTAINER
+    ===================================== -->
+
+    <main class="interview-container">
+
+        <!-- HEADING -->
+
+        <div class="heading-section">
+
+            <div class="heading-icon">
+                👥
+            </div>
+
+            <h1>HR Interview</h1>
+
+            <p>
+                Practice common HR interview questions and
+                improve your communication skills.
+            </p>
+
+        </div>
+
+
+        <!-- QUESTION INFORMATION -->
+
+        <div class="question-info">
+
+            <p id="questionNumber">
+                Question 1 of 5
+            </p>
+
+            <span class="interview-tag">
+                HR Practice Session
+            </span>
+
+        </div>
+
+
+        <!-- QUESTION -->
+
+        <div class="question-box">
+
+            <p class="question-label">
+                Interview Question
+            </p>
+
+            <h2 id="questionText"></h2>
+
+        </div>
+
+
+        <!-- ANSWER INPUT -->
+
+        <section class="answer-section">
+
+            <label for="answerInput">
+                Your Answer
+            </label>
+
+            <textarea
+                id="answerInput"
+                placeholder="Type your answer here or use the microphone..."
+                rows="7"
+            ></textarea>
+
+        </section>
+
+
+        <!-- VOICE CONTROLS -->
+
+        <section class="voice-section">
+
+            <h3 class="voice-heading">
+                🎤 Voice Answer
+            </h3>
+
+            <div class="voice-controls">
+
+                <button type="button" id="startRecording">
+                    🎤 Start Recording
+                </button>
+
+                <button
+                    type="button"
+                    id="stopRecording"
+                    disabled
+                >
+                    ⏹ Stop Recording
+                </button>
+
+            </div>
+
+            <p id="recordingStatus" aria-live="polite">
+                You can type or speak your answer.
+            </p>
+
+        </section>
+
+
+        <!-- NEXT QUESTION -->
+
+        <div class="next-section">
+
+            <button type="button" id="nextButton">
+                Next Question →
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- EXISTING HR INTERVIEW JAVASCRIPT -->
+
+    <script src="/User/js/interview.js"></script>
+
+</body>
+</html>

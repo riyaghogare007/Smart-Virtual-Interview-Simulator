@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Candidates | Admin</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f1fb;
+            color: #333;
+        }
+
+        header {
+            background: #5b35a5;
+            color: white;
+            padding: 20px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            font-size: 22px;
+        }
+
+        .back-btn {
+            background: white;
+            color: #5b35a5;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            margin-bottom: 22px;
+        }
+
+        .page-title h1 {
+            color: #39216d;
+            margin-bottom: 8px;
+        }
+
+        .page-title p {
+            color: #777;
+        }
+
+        .toolbar {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            margin-bottom: 22px;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        #searchInput:focus {
+            border-color: #7044bd;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f3edff;
+            color: #4c2b85;
+        }
+
+        tr:hover {
+            background: #faf8ff;
+        }
+
+        .status {
+            background: #e5f7eb;
+            color: #238344;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .view-btn, .delete-btn {
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 2px;
+            font-weight: bold;
+        }
+
+        .view-btn {
+            background: #eee6ff;
+            color: #5b35a5;
+        }
+
+        .delete-btn {
+            background: #ffe6e6;
+            color: #c62828;
+        }
+
+        .view-btn:hover {
+            background: #dfd0ff;
+        }
+
+        .delete-btn:hover {
+            background: #ffd0d0;
+        }
+
+        #message {
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .modal-content h2 {
+            color: #4c2b85;
+            margin-bottom: 18px;
+        }
+
+        .detail-row {
+            margin: 12px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-row strong {
+            display: inline-block;
+            width: 145px;
+        }
+
+        .close-btn {
+            margin-top: 20px;
+            background: #5b35a5;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 18px;
+            }
+
+            .container {
+                margin: 22px auto;
+            }
+
+            .table-container {
+                padding: 12px;
+            }
+            /* CANDIDATE ACTION BUTTONS */
+
+.action-cell {
+    min-width: 250px;
+    white-space: nowrap;
+}
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+}
+
+.action-buttons button {
+    margin: 0;
+    white-space: nowrap;
+    min-width: 100px;
+}
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Smart Virtual Interview Simulator</h2>
+    <a href="/Admin/admin_dashboard.html" class="back-btn">
+        Back to Dashboard
+    </a>
+</header>
+
+<main class="container">
+
+    <div class="page-title">
+        <h1>Manage Candidates</h1>
+        <p>View, search and manage registered candidates.</p>
+    </div>
+
+    <div class="toolbar">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by candidate name or email..."
+        >
+    </div>
+
+    <p id="message"></p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Candidate Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Registration Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="candidateTableBody">
+                <tr>
+                    <td colspan="7" class="empty-message">
+                        Loading candidates...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</main>
+<!-- CANDIDATE DETAILS MODAL -->
+<div class="modal" id="candidateModal">
+    <div class="modal-content">
+
+        <h2>Candidate Profile</h2>
+
+        <div class="detail-row">
+            <strong>Candidate ID:</strong>
+            <span id="detailId"></span>
+        </div>
+
+        <div class="detail-row">
+            <strong>Full Name:</strong>
+            <span id="detailName"></span>
+        </div>
+
+        <div class="detail-row">
+            <strong>Email:</strong>
+            <span id="detailEmail"></span>
+        </div>
+
+        <div class="detail-row">
+            <strong>Phone:</strong>
+            <span id="detailPhone"></span>
+        </div>
+
+        <div class="detail-row">
+            <strong>Registered On:</strong>
+            <span id="detailDate"></span>
+        </div>
+
+        <div class="detail-row">
+            <strong>Account Status:</strong>
+            <span id="detailStatus"></span>
+        </div>
+
+        <hr style="margin: 20px 0;">
+
+        <h3 style="color:#4c2b85; margin-bottom:15px;">
+            Performance Overview
+        </h3>
+
+        <div class="detail-row">
+            <strong>MCQ Attempts:</strong>
+            <span id="detailMcqAttempts">Loading...</span>
+        </div>
+
+        <div class="detail-row">
+            <strong>Technical Interviews:</strong>
+            <span id="detailTechnicalAttempts">Loading...</span>
+        </div>
+
+        <div class="detail-row">
+            <strong>Coding Attempts:</strong>
+            <span id="detailCodingAttempts">Loading...</span>
+        </div>
+
+        <button class="close-btn" id="closeModal">
+            Close
+        </button>
+
+    </div>
+</div>
+<script src="/Admin/js/manage_User.js" defer></script>
+
+</body>
+</html>

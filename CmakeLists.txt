@@ -1,0 +1,64 @@
+
+cmake_minimum_required(VERSION 3.20)
+
+project(SmartVirtualInterviewSimulator LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Find MySQL Connector/C++
+set(mysql-concpp_DIR
+    "C:/Program Files/MySQL/MySQL Connector C++ 26.10"
+)
+
+find_package(mysql-concpp REQUIRED)
+
+# Main application
+add_executable(SmartVirtualInterviewSimulator
+    main.cpp
+
+    # User and authentication
+    src/User.cpp
+    src/Candidate.cpp
+    src/Admin.cpp
+    src/Registration.cpp
+
+    # Question hierarchy
+    src/Question.cpp
+    src/TheoryQuestion.cpp
+    src/MCQQuestion.cpp
+    src/CodingQuestion.cpp
+
+    # Interview and coding evaluation
+    src/Interview.cpp
+    src/CodeEvaluator.cpp
+
+    # Gemini integration
+    src/GeminiService.cpp
+)
+
+# Project headers and third-party libraries
+target_include_directories(SmartVirtualInterviewSimulator
+    PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/third-party"
+    "${CMAKE_CURRENT_SOURCE_DIR}/include"
+)
+
+# MySQL, Windows security, networking and HTTPS
+target_link_libraries(SmartVirtualInterviewSimulator
+    PRIVATE
+    mysql::concpp-jdbc
+    bcrypt
+    ws2_32
+    winhttp
+)
+
+# Temporary MySQL connection test
+add_executable(mysql_test
+    mysql_test.cpp
+)
+
+target_link_libraries(mysql_test
+    PRIVATE
+    mysql::concpp-jdbc
+)

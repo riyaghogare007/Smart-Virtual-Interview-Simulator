@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Results Dashboard</title>
+
+    <link rel="stylesheet" href="/static/css/user.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f8ff;
+            color: #102653;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: linear-gradient(110deg, #073b82, #0756c9);
+            color: white;
+            padding: 20px 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        header button {
+            background: #2878ee;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .results-page {
+            max-width: 1500px;
+            margin: auto;
+            padding: 28px 3%;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h2 {
+            font-size: 34px;
+            color: #103f82;
+            margin: 0 0 8px;
+        }
+
+        .page-heading p {
+            color: #526987;
+            margin: 0;
+        }
+
+        .welcome-card {
+            background: #dceaff;
+            border: 1px solid #b8d4ff;
+            border-radius: 14px;
+            padding: 20px;
+            font-weight: bold;
+            color: #10458e;
+        }
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.summary-grid .summary-card {
+    min-height: 247px;
+    height: 100%;
+    margin: 0;
+    align-self: stretch;
+}
+
+        .summary-card {
+            border-radius: 14px;
+            padding: 22px;
+            border: 1px solid;
+            box-shadow: 0 3px 9px rgba(20, 60, 110, 0.08);
+        }
+
+        .summary-card h3 {
+            margin: 0 0 15px;
+            font-size: 21px;
+        }
+
+        .summary-value {
+            font-size: 35px;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        .summary-note {
+            margin: 10px 0 0;
+            font-weight: bold;
+        }
+
+        .mcq-card {
+            background: #e5f1ff;
+            border-color: #b7d7ff;
+        }
+
+        .technical-card {
+            background: #f0eaff;
+            border-color: #d5c4ff;
+        }
+
+        .hr-card {
+            background: #e1f8ee;
+            border-color: #b3ebd0;
+        }
+
+        .mcq-card .summary-value,
+        .mcq-card .summary-note {
+            color: #0865d9;
+        }
+
+        .technical-card .summary-value,
+        .technical-card .summary-note {
+            color: #6336c9;
+        }
+
+        .hr-card .summary-value,
+        .hr-card .summary-note {
+            color: #07965e;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.4fr;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #c7dafa;
+            border-radius: 13px;
+            overflow: hidden;
+            box-shadow: 0 3px 8px rgba(20, 60, 110, 0.07);
+        }
+
+        .panel-heading {
+            background: linear-gradient(100deg, #073d83, #0755b8);
+            color: white;
+            padding: 14px 20px;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .panel-body {
+            padding: 22px;
+        }
+
+        .overview-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            gap: 20px;
+            min-height: 190px;
+        }
+
+        .donut {
+            width: 155px;
+            height: 155px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #1684ef 0deg,
+                #1684ef 0deg,
+                #dce9fa 0deg
+            );
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .donut-inner {
+            width: 112px;
+            height: 112px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .donut-inner strong {
+            font-size: 27px;
+        }
+
+        .donut-inner span {
+            font-size: 12px;
+            color: #63748d;
+        }
+
+        .legend {
+            display: grid;
+            gap: 15px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-weight: bold;
+        }
+
+        .dot {
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .blue-dot { background: #1684ef; }
+        .purple-dot { background: #8151df; }
+        .green-dot { background: #0ba66c; }
+
+        .progress-item {
+            margin-bottom: 22px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 15px;
+            border-radius: 20px;
+            background: #e4ebf5;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 20px;
+            transition: width 0.4s ease;
+        }
+
+        .blue-fill { background: #1684ef; }
+        .purple-fill { background: #8151df; }
+        .green-fill { background: #0ba66c; }
+
+        .history-panel {
+            margin-top: 25px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        .history-table th {
+            background: #e8f0fb;
+            color: #102653;
+            text-align: left;
+            padding: 13px;
+        }
+
+        .history-table td {
+            padding: 13px;
+            border-bottom: 1px solid #e1e9f4;
+        }
+
+        .history-table tr:hover {
+            background: #f6f9ff;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            background: #d9f7e8;
+            color: #07864f;
+        }
+
+        .status.incomplete {
+            background: #fff0d7;
+            color: #9a6500;
+        }
+
+        .empty-message {
+            padding: 18px;
+            color: #65758c;
+        }
+
+        .bottom-message {
+            text-align: center;
+            color: #0751ad;
+            font-size: 19px;
+            font-weight: bold;
+            margin: 30px 0 10px;
+        }
+
+        @media (max-width: 850px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-heading {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 500px) {
+            header h1 {
+                font-size: 18px;
+            }
+
+            .page-heading h2 {
+                font-size: 26px;
+            }
+
+            .overview-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>AI Virtual Interview Simulator</h1>
+
+        <button type="button"
+            onclick="window.location.href='/User/user_dashboard.html'">
+            Back to Dashboard
+        </button>
+    </header>
+
+    <main class="results-page">
+
+        <div class="page-heading">
+            <div>
+                <h2>🏆 My Results Dashboard</h2>
+                <p>Track your performance and see your interview results.</p>
+            </div>
+
+            <div class="welcome-card">
+                Welcome to Your Results!
+            </div>
+        </div>
+
+        <!-- SUMMARY CARDS -->
+
+        <section class="summary-grid">
+
+            <div class="summary-card mcq-card">
+                <h3>📝 MCQ Test</h3>
+                <div class="summary-value" id="mcqScore">--</div>
+                <p id="mcqDetails">Loading MCQ results...</p>
+                <p class="summary-note" id="mcqMessage">
+                    Your MCQ performance
+                </p>
+            </div>
+
+            <div class="summary-card technical-card">
+                <h3>💻 Technical Interview</h3>
+                <div class="summary-value" id="technicalCount">--</div>
+                <p id="technicalDetails">Loading technical results...</p>
+                <p class="summary-note">Technical interview attempts</p>
+            </div>
+
+            <div class="summary-card hr-card">
+                <h3>👥 HR Interview</h3>
+                <div class="summary-value" id="hrCount">--</div>
+                <p id="hrDetails">Checking HR interview session...</p>
+                <p class="summary-note">Current session answers</p>
+            </div>
+
+        </section>
+
+        <!-- ANALYTICS -->
+
+        <section class="analytics-grid">
+
+            <div class="panel">
+                <div class="panel-heading">
+                    Performance Overview
+                </div>
+
+                <div class="panel-body overview-content">
+
+                    <div class="donut" id="overallDonut">
+                        <div class="donut-inner">
+                            <strong id="overallScore">--</strong>
+                            <span>MCQ Average</span>
+                        </div>
+                    </div>
+
+                    <div class="legend">
+                        <div class="legend-item">
+                            <span class="dot blue-dot"></span>
+                            MCQ Results
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="dot purple-dot"></span>
+                            Technical Attempts
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="dot green-dot"></span>
+                            HR Answers
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    Your Activity
+                </div>
+
+                <div class="panel-body">
+
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>MCQ Attempts</span>
+                            <span id="mcqActivityCount">0</span>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill blue-fill"
+                                id="mcqActivityBar"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Technical Attempts</span>
+                            <span id="technicalActivityCount">0</span>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill purple-fill"
+                                id="technicalActivityBar"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>HR Answers (Current Session)</span>
+                            <span id="hrActivityCount">0</span>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill green-fill"
+                                id="hrActivityBar"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- RECENT ATTEMPTS -->
+
+        <section class="panel history-panel">
+
+            <div class="panel-heading">
+                🕒 Recent Attempts History
+            </div>
+
+            <div class="table-wrap">
+                <table class="history-table">
+
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Interview Type</th>
+                            <th>Subject / Section</th>
+                            <th>Score / Details</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTableBody">
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                Loading your interview history...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+        <p class="bottom-message">
+            ⭐ Keep practicing! You're on the right track!
+        </p>
+
+    </main>
+
+    <script src="/User/js/result.js"></script>
+
+</body>
+</html>

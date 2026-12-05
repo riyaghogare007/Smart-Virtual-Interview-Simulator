@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Round | Smart Virtual Interview Simulator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #222;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h2 {
+            font-size: 22px;
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            background: #334a85;
+            padding: 10px 16px;
+            border-radius: 6px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 30px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            color: #172554;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #666;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .filters select {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            min-width: 180px;
+            background: white;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .question-panel,
+        .workspace {
+            background: white;
+            border-radius: 10px;
+            padding: 22px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .question-panel h3,
+        .workspace h3 {
+            margin-bottom: 18px;
+            color: #172554;
+        }
+
+        .question-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .question-card:hover,
+        .question-card.active {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .question-card h4 {
+            margin-bottom: 10px;
+        }
+
+        .difficulty {
+            font-size: 12px;
+            padding: 5px 9px;
+            border-radius: 15px;
+            background: #eee;
+        }
+
+        .easy {
+            color: #15803d;
+            background: #dcfce7;
+        }
+
+        .medium {
+            color: #a16207;
+            background: #fef9c3;
+        }
+
+        .hard {
+            color: #b91c1c;
+            background: #fee2e2;
+        }
+
+        .question-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .sample-box {
+            background: #f3f4f6;
+            padding: 15px;
+            border-radius: 7px;
+            margin: 12px 0 20px;
+        }
+
+        .sample-box h4 {
+            margin-bottom: 8px;
+        }
+
+        .sample-box pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-family: Consolas, monospace;
+        }
+
+        .editor-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        #languageSelect {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        #codeEditor {
+            width: 100%;
+            min-height: 300px;
+            resize: vertical;
+            padding: 16px;
+            background: #111827;
+            color: #e5e7eb;
+            border: none;
+            border-radius: 8px;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            outline: none;
+        }
+
+        .editor-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #resetButton {
+            background: #e5e7eb;
+            color: #222;
+        }
+
+        #runButton {
+            background: #2563eb;
+            color: white;
+        }
+
+        #runButton:hover:not(:disabled) {
+            background: #1d4ed8;
+        }
+
+        #runButton:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        #statusMessage {
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 6px;
+            background: #eff6ff;
+            color: #1e40af;
+            line-height: 1.5;
+        }
+
+        .output-section {
+            margin-top: 22px;
+        }
+
+        .output-section h3 {
+            margin-bottom: 12px;
+        }
+
+        #programOutput {
+            min-height: 100px;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            padding: 16px;
+            border-radius: 8px;
+            background: #111827;
+            color: #e5e7eb;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 800px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Smart Virtual Interview Simulator</h2>
+    <a href="/User/user_dashboard.html" class="back-btn">Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+    <div class="page-heading">
+        <h1>Coding Round</h1>
+        <p>Practice programming questions and prepare for technical interviews.</p>
+    </div>
+
+    <div class="filters">
+        <select id="difficultyFilter">
+            <option value="All">All Difficulties</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+        </select>
+    </div>
+
+    <div class="main-layout">
+
+        <section class="question-panel">
+            <h3>Coding Questions</h3>
+            <div id="questionList"></div>
+        </section>
+
+        <section class="workspace">
+
+            <div id="emptyMessage">
+                <h3>Select a Coding Question</h3>
+                <p>Choose a question from the left panel to see its description and start writing your code.</p>
+            </div>
+
+            <div id="questionWorkspace" class="hidden">
+
+                <h3 id="questionTitle"></h3>
+
+                <p id="questionDescription" class="question-description"></p>
+
+                <div class="sample-box">
+                    <h4>Sample Input</h4>
+                    <pre id="sampleInput"></pre>
+                </div>
+
+                <div class="sample-box">
+                    <h4>Sample Output</h4>
+                    <pre id="sampleOutput"></pre>
+                </div>
+
+                <div class="editor-top">
+                    <h3>Write Your Code</h3>
+
+                    <select id="languageSelect">
+                        <option value="cpp">C++</option>
+                        <option value="java">Java</option>
+                        <option value="python">Python</option>
+                    </select>
+                </div>
+
+                <textarea id="codeEditor"
+                    spellcheck="false"
+                    placeholder="Write your solution here..."></textarea>
+
+                <div class="editor-actions">
+                    <button id="resetButton">Reset Code</button>
+                    <button id="runButton">Run Code</button>
+                </div>
+
+                <div id="statusMessage">
+                    Select a question, write your solution and click Run Code.
+                </div>
+
+                <div class="output-section">
+                    <h3>Your Program Output</h3>
+                    <pre id="programOutput">Run your code to see the output here.</pre>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<script src="/User/js/coding.js"></script>
+
+</body>
+</html>

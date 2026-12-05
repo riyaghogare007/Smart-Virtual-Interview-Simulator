@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Interview - Select Subject</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1020;
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .heading p {
+            color: #aab3ca;
+            font-size: 16px;
+        }
+
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .subject-card {
+            background: #151d33;
+            border: 2px solid #27324d;
+            border-radius: 15px;
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            border-color: #8b5cf6;
+        }
+
+        .subject-card.selected {
+            border-color: #8b5cf6;
+            background: #242044;
+            box-shadow: 0 0 18px rgba(139, 92, 246, 0.25);
+        }
+
+        .subject-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .subject-card h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .subject-card p {
+            color: #aab3ca;
+            font-size: 13px;
+        }
+
+        .start-section {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        #selectedSubject {
+            color: #b9a0ff;
+            margin-bottom: 15px;
+        }
+
+        #startButton {
+            background: linear-gradient(90deg, #7c3aed, #2563eb);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #startButton:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #aab3ca;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        @media (max-width: 850px) {
+            .subject-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .subject-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .heading h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/User/user_dashboard.html" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <div class="heading">
+        <h1>Technical Interview</h1>
+        <p>Select a subject to begin your technical interview.</p>
+    </div>
+
+    <div class="subject-grid">
+
+        <div class="subject-card" data-subject="C Programming">
+            <div class="subject-icon">💻</div>
+            <h3>C Programming</h3>
+            <p>Fundamentals, pointers and memory</p>
+        </div>
+
+        <div class="subject-card" data-subject="C++ Programming">
+            <div class="subject-icon">⚙️</div>
+            <h3>C++ Programming</h3>
+            <p>Classes, objects and advanced C++</p>
+        </div>
+
+        <div class="subject-card" data-subject="OOP Concepts">
+            <div class="subject-icon">🧩</div>
+            <h3>OOP Concepts</h3>
+            <p>Inheritance and polymorphism</p>
+        </div>
+
+        <div class="subject-card" data-subject="DBMS and SQL">
+            <div class="subject-icon">🗄️</div>
+            <h3>DBMS and SQL</h3>
+            <p>Database concepts and queries</p>
+        </div>
+
+        <div class="subject-card" data-subject="Operating Systems">
+            <div class="subject-icon">🖥️</div>
+            <h3>Operating Systems</h3>
+            <p>Processes, memory and scheduling</p>
+        </div>
+
+        <div class="subject-card" data-subject="Computer Networks">
+            <div class="subject-icon">🌐</div>
+            <h3>Computer Networks</h3>
+            <p>Networking and communication</p>
+        </div>
+
+        <div class="subject-card" data-subject="Java Programming">
+            <div class="subject-icon">☕</div>
+            <h3>Java Programming</h3>
+            <p>Java fundamentals and OOP</p>
+        </div>
+
+        <div class="subject-card" data-subject="Python Programming">
+            <div class="subject-icon">🐍</div>
+            <h3>Python Programming</h3>
+            <p>Python basics and functions</p>
+        </div>
+
+    </div>
+
+    <div class="start-section">
+        <h3 id="selectedSubject">No subject selected</h3>
+        <button id="startButton" disabled>Start Interview →</button>
+    </div>
+
+</div>
+
+<script>
+    const cards = document.querySelectorAll(".subject-card");
+    const selectedSubject = document.getElementById("selectedSubject");
+    const startButton = document.getElementById("startButton");
+
+    let selected = "";
+
+    cards.forEach(card => {
+        card.addEventListener("click", () => {
+            cards.forEach(item => item.classList.remove("selected"));
+
+            card.classList.add("selected");
+            selected = card.dataset.subject;
+
+            selectedSubject.textContent = "Selected: " + selected;
+            startButton.disabled = false;
+        });
+    });
+
+    startButton.addEventListener("click", () => {
+        if (!selected) return;
+
+        sessionStorage.setItem("technicalSubject", selected);
+
+        window.location.href = "/User/technical_questions.html";
+    });
+</script>
+
+</body>
+</html>

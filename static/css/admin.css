@@ -1,0 +1,210 @@
+
+/* ==========================================
+   ADMIN LOGIN PAGE STYLING
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(circle at top left, #25204b, transparent 45%),
+        #0b1020;
+    color: #ffffff;
+}
+
+/* Navigation */
+
+.auth-navbar {
+    min-height: 75px;
+    padding: 15px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #171e33;
+    border-bottom: 1px solid #303952;
+}
+
+.logo {
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #a78bfa;
+}
+
+.back-link {
+    color: #c4b5fd;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: #ffffff;
+}
+
+/* Login container */
+
+.auth-container {
+    min-height: calc(100vh - 75px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    background: linear-gradient(145deg, #1b2440, #171e33);
+    border: 1px solid #303952;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+.auth-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.auth-card h1 {
+    margin: 0 0 12px;
+    font-size: 30px;
+    color: #c4b5fd;
+}
+
+.auth-description {
+    color: #aebbd2;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+/* Form */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #e2e8f0;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    background: #0b1020;
+    color: #ffffff;
+    border: 1px solid #46516e;
+    border-radius: 9px;
+    outline: none;
+    font-size: 15px;
+}
+
+.form-group input:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
+}
+
+.form-group input::placeholder {
+    color: #8490aa;
+}
+
+/* Password visibility button */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 48px;
+}
+
+.password-toggle {
+    color: #c4b5fd;
+}
+
+/* Login button */
+
+.auth-button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    background: linear-gradient(135deg, #7c3aed, #6d28d9);
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.auth-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+    transform: translateY(-2px);
+}
+
+.auth-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Messages */
+
+.message {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.message.success {
+    color: #86efac;
+}
+
+.message.error {
+    color: #fca5a5;
+}
+
+/* Footer */
+
+.auth-footer {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #303952;
+    text-align: center;
+    color: #aebbd2;
+}
+
+.auth-footer a {
+    color: #c4b5fd;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+
+@media (max-width: 500px) {
+    .auth-navbar {
+        padding: 15px 5%;
+    }
+
+    .auth-card {
+        padding: 28px 22px;
+    }
+
+    .auth-card h1 {
+        font-size: 26px;
+    }
+}

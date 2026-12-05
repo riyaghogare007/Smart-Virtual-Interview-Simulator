@@ -1,0 +1,235 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1020;
+    color: white;
+    min-height: 100vh;
+}
+
+/* Navigation */
+
+.navbar {
+    height: 80px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #252c43;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #a78bfa;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #d1d5db;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #a78bfa;
+}
+
+/* Hero section */
+
+.hero {
+    min-height: 82vh;
+    padding: 70px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.tagline {
+    color: #a78bfa;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+h1 span {
+    color: #a78bfa;
+}
+
+.description {
+    color: #aab2c5;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Buttons */
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-block;
+    padding: 14px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.primary-button {
+    background: #7c3aed;
+    color: white;
+}
+
+.primary-button:hover {
+    background: #6d28d9;
+    transform: translateY(-2px);
+}
+
+.secondary-button {
+    border: 1px solid #626b83;
+    color: white;
+}
+
+.secondary-button:hover {
+    border-color: #a78bfa;
+    color: #a78bfa;
+}
+
+/* Portal cards */
+
+.portal-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 350px;
+}
+
+.portal-card {
+    background: #171e33;
+    border: 1px solid #303952;
+    border-radius: 15px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.portal-card:hover {
+    transform: translateY(-5px);
+    border-color: #8b5cf6;
+}
+
+.portal-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.portal-card h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.portal-card p {
+    color: #aab2c5;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.portal-card a {
+    display: block;
+    color: #a78bfa;
+    text-decoration: none;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.portal-card a:hover {
+    color: white;
+}
+
+.admin-card {
+    border-left: 3px solid #8b5cf6;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: #7f8ba5;
+    border-top: 1px solid #252c43;
+    font-size: 13px;
+}
+
+/* Responsive design */
+
+@media (max-width: 850px) {
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 50px 7%;
+    }
+
+    .portal-section {
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 40px;
+    }
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    nav {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .navbar {
+        height: auto;
+        padding: 20px;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+}
